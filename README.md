@@ -1,98 +1,188 @@
-# Multi‑Agent Orchestration System
+🚀 Multi-Agent AI Orchestration Platform
 
-What is a Multi‑Agent System?
-A multi‑agent system (MAS) is a setup where multiple independent agents (small programs, models, or components) work together to solve a task.
-Each agent has one job, and the system becomes powerful because these agents collaborate.
+A modular multi-agent AI system that coordinates specialized agents to retrieve knowledge, perform document retrieval, summarize information, extract insights, and generate structured responses through an orchestrated workflow.
 
-Think of it like:
+Built with Python, Streamlit, and Wikipedia APIs, this project demonstrates core concepts behind modern agentic AI architectures such as LangGraph, CrewAI, AutoGPT, and enterprise AI orchestration systems.
 
-- One agent gathers information
+Key Highlights
 
-- One agent retrieves documents
+✅ Multi-Agent Workflow Design
 
-- One agent summarizes
+✅ Agent-to-Agent Context Passing
 
-- One agent analyzes sentiment
+✅ Retrieval-Augmented Generation (RAG)
 
-- One agent extracts keywords
+✅ Task Routing & Workflow Planning
 
-- One agent plans the workflow
+✅ Knowledge Retrieval from External Sources
 
-- One agent coordinates everything
+✅ Interactive Streamlit Dashboard
 
-Instead of one big model doing everything, you break the task into specialized parts.
+✅ Modular and Extensible Agent Architecture
 
-Why multi‑agent systems matter?
+🎯 Problem Statement
 
-1. They allow you to build:
+Traditional AI applications rely on a single model to handle every task. As workflows become more complex, this approach can lead to:
 
-2. More modular AI systems
+Limited scalability
+Reduced interpretability
+Poor task specialization
+Harder maintenance
 
-3. More explainable pipelines
+This project addresses these challenges through a multi-agent architecture where specialized agents collaborate to solve user requests in a structured, explainable manner.
 
-4. More scalable workflows
+🏗 System Architecture
 
-5. More reliable reasoning (because each agent focuses on one thing)
-
-This is exactly how modern agentic AI frameworks work (like AutoGPT, CrewAI, LangGraph, etc.).
-This project is a simple, modular **multi‑agent system** built using **Python** and **Streamlit**. It demonstrates how multiple specialized agents can collaborate to process a user query step‑by‑step, similar to modern agentic AI workflows.
-
-The goal is to understand **agent orchestration**, **task routing**, **knowledge retrieval**, and **context passing** between agents.
-
-## Features
-
-### 1. Planning Agent
-Defines the workflow for solving a query.  
-
-### 2. Knowledge Agent (Wikipedia API)
-Fetches external information by:
-- Cleaning the user query  
-- Trying direct Wikipedia summary  
-- Falling back to Wikipedia search  
-- Returning extracted knowledge  
-
-### 3. RAG Agent (Document Retrieval)
-Searches a small in‑memory document store for relevant lines.  
-Demonstrates the basics of **retrieval‑augmented generation (RAG)**.
-
-### 4. Summarizer Agent
-Creates a summary of the text (first 200 characters).
-
-### 5. Keyword Extractor Agent
-Extracts meaningful keywords (words longer than 5 characters).
-
-### 6. Sentiment Analyzer
-Simple rule‑based sentiment:
-- Contains “love” → Positive  
-- Otherwise → Neutral  
-
-### 7. Coordinator Agent
-Executes each agent in sequence and integrates their outputs into a final response.
-
-## Architecture
-
-The system follows a linear multi‑agent pipeline:
-
-1. Planning Agent decides the workflow  
-2. Coordinator executes each agent step‑by‑step  
-3. Knowledge Agent retrieves external info  
-4. RAG Agent retrieves internal context  
-5. Summarizer condenses the text  
-6. Keyword Extractor identifies important terms  
-7. Sentiment Analyzer classifies tone  
-8. Coordinator returns the final combined output  
-
-## Streamlit App
-
-The UI allows users to:
-- Enter a topic for a Wikipedia search  
-- Or paste their own text  
-- View outputs from all agents  
-- See the full multi‑agent pipeline in action
-
-# Links
-Link to App: https://multi-agent-orchestration-ctlac5blt8rztmnmzfyirr.streamlit.app/
-Link to GitHub Repo: https://github.com/Asmi8/multi-agent-orchestration
+The orchestration framework consists of six specialized agents coordinated by a central controller.
 
 
+<img width="955" height="760" alt="image" src="https://github.com/user-attachments/assets/76bcac8d-1207-46ac-ba6f-394c5e93e72e" />
+
+🤖 Agent Responsibilities
+Planning Agent
+
+Determines the execution flow and orchestrates the sequence of tasks.
+
+Responsibilities
+
+Workflow planning
+Task decomposition
+Agent coordination
+Knowledge Agent
+
+Retrieves real-world information using Wikipedia APIs.
+
+Features
+
+Query preprocessing
+Direct summary retrieval
+Automatic fallback search
+Knowledge extraction
+RAG Agent
+
+Performs retrieval over an internal document store.
+
+Capabilities
+
+Context retrieval
+Keyword matching
+Internal knowledge grounding
+Summarizer Agent
+
+Condenses retrieved information into concise summaries.
+
+Capabilities
+
+Text compression
+Context reduction
+Response optimization
+Keyword Extraction Agent
+
+Identifies important entities and concepts.
+
+Output Example
+
+Plain Text
+orchestration
+workflow
+retrieval
+coordination
+knowledge
+Sentiment Analysis Agent
+
+Performs lightweight sentiment classification.
+
+Current implementation:
+
+Positive
+Neutral
+
+Demonstrates how analysis agents can be integrated into larger orchestration pipelines.
+
+Coordinator Agent
+
+Aggregates outputs from all agents and produces the final response returned to the user.
+
+⚙️ Technology Stack
+Backend
+Python
+Wikipedia API
+AI Components
+Multi-Agent Architecture
+RAG Concepts
+Knowledge Retrieval
+Task Orchestration
+Frontend
+Streamlit
+Software Engineering
+Modular Design
+Separation of Concerns
+Agent Coordination Pattern
+
+📈 Workflow Execution
+
+User Query
+      ↓
+Planning Agent
+      ↓
+Knowledge Retrieval
+      ↓
+Document Retrieval (RAG)
+      ↓
+Summarization
+      ↓
+Keyword Extraction
+      ↓
+Sentiment Analysis
+      ↓
+Final Coordinated Response
+
+🖥 Demo
+Streamlit Application
+
+The interactive interface enables users to:
+
+Submit search topics
+Provide custom text
+View outputs from each agent
+Observe the orchestration workflow in real time
+
+🔗 Live Demo: https://multi-agent-orchestration-ctlac5blt8rztmnmzfyirr.streamlit.app/
+
+🔗 GitHub Repository: https://github.com/Asmi8/multi-agent-orchestration
+
+🔮 Future Improvements
+LLM-powered planning agent
+Vector database integration
+Semantic search retrieval
+Multi-agent memory management
+Tool calling framework
+LangGraph migration
+OpenAI/Gemini integration
+Parallel agent execution
+Human-in-the-loop workflows
+💡 Learning Outcomes
+
+Through this project, I gained hands-on experience with:
+
+Agent orchestration patterns
+RAG system fundamentals
+Workflow planning
+AI system architecture
+Context propagation between agents
+Modular software engineering design
+
+What would make this project much stronger?
+
+Since you're already targeting AI Engineer roles, I'd upgrade it from a rule-based demonstration into:
+
+Gemini/OpenAI-powered Planner Agent
+FAISS or ChromaDB for RAG
+LangGraph workflow engine
+Tool-calling agents
+Memory agent
+FastAPI backend + Streamlit frontend
+Docker deployment
+
+Then this moves from a learning project to a portfolio-grade Agentic AI platform, which would become one of the strongest projects on your GitHub.
 
